@@ -21,6 +21,27 @@ Halaman `sertif.html` memakai **Swiper 14.5.0** (`vendor/swiper-bundle.min.js` d
 - Tanpa JavaScript, semua sertifikat tetap tampil bertumpuk sebagai daftar biasa. Bila tidak ada
   sertifikat sama sekali, muncul pesan "Belum ada sertifikat yang ditampilkan."
 
+## Form kontak footer (Formspree)
+
+Footer di `index.html`, `project.html`, dan `sertif.html` berisi form kontak dengan input
+**Nama**, **Email**, dan **Pertanyaan**. Pengiriman memakai [Formspree](https://formspree.io)
+dan diproses oleh `kontak.js` (kirim lewat `fetch`, tetap di halaman, lalu menampilkan status
+"terkirim" atau "gagal").
+
+Cara menghubungkan ke email:
+
+1. Daftar/masuk di [formspree.io](https://formspree.io), buat form baru, lalu salin endpoint-nya
+   (bentuknya `https://formspree.io/f/abcdwxyz`).
+2. Ganti `https://formspree.io/f/xxxxxxxx` pada atribut `action` form di ketiga file HTML
+   dengan endpoint tersebut. Selama masih `xxxxxxxx`, form menampilkan pesan pengingat dan
+   tidak mengirim apa pun.
+3. Kirim satu pesan percobaan dari website, lalu klik tautan verifikasi yang dikirim Formspree
+   ke email kamu (hanya sekali untuk form baru).
+4. Opsional: atur subjek email lewat input tersembunyi `_subject` (sudah terisi
+   "Pesan baru dari portofolio Abel") dan biarkan `_gotcha` sebagai honeypot anti-spam.
+
+Tanpa JavaScript, form tetap terkirim biasa (POST) ke Formspree.
+
 ## Cara pakai animasi
 
 Cukup tambahkan atribut berikut di HTML:
