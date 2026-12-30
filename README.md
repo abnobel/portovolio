@@ -5,6 +5,15 @@ Portofolio statis (HTML, CSS, JavaScript) dengan animasi **GSAP + ScrollTrigger*
 GSAP 3.13.0 dan ScrollTrigger disimpan di folder `vendor/` (tidak bergantung pada CDN),
 dimuat di akhir setiap halaman sebelum `animasi.js`.
 
+## Beranda (hero)
+
+- Hero di `index.html` memenuhi satu layar penuh (`min-height: 100svh`), jadi bagian **Tentang**
+  baru terlihat setelah halaman digulir.
+- Di bawah teks sapaan ada dua tombol: **Lihat Proyek** (`project.html`) dan **Hubungi Saya**
+  (`#kontak`, menuju form kontak di footer), lalu ikon kecil GitHub dan LinkedIn.
+- Di dasar hero ada petunjuk gulir **gulir** (tautan ke `#about`) dengan panah yang bergerak
+  pelan; animasinya berhenti otomatis bila `prefers-reduced-motion` aktif.
+
 ## Galeri sertifikat (Swiper)
 
 Halaman `sertif.html` memakai **Swiper 14.5.0** (`vendor/swiper-bundle.min.js` dan
@@ -28,19 +37,32 @@ Footer di `index.html`, `project.html`, dan `sertif.html` berisi form kontak den
 dan diproses oleh `kontak.js` (kirim lewat `fetch`, tetap di halaman, lalu menampilkan status
 "terkirim" atau "gagal").
 
-Cara menghubungkan ke email:
+Semua halaman memakai endpoint Formspree yang sama, yaitu
+`https://formspree.io/f/myejonda`, dengan nama field **Nama Lengkap**, **Email**, dan
+**Pertanyaan**. Kalau nanti mau mengganti tujuan email:
 
 1. Daftar/masuk di [formspree.io](https://formspree.io), buat form baru, lalu salin endpoint-nya
    (bentuknya `https://formspree.io/f/abcdwxyz`).
-2. Ganti `https://formspree.io/f/xxxxxxxx` pada atribut `action` form di ketiga file HTML
-   dengan endpoint tersebut. Selama masih `xxxxxxxx`, form menampilkan pesan pengingat dan
-   tidak mengirim apa pun.
+2. Ganti ID `myejonda` pada atribut `action` form di ketiga file HTML dengan ID form baru.
+   Bila suatu saat ID-nya dikembalikan ke `xxxxxxxx`, `kontak.js` menampilkan pesan pengingat
+   dan tidak mengirim apa pun.
 3. Kirim satu pesan percobaan dari website, lalu klik tautan verifikasi yang dikirim Formspree
    ke email kamu (hanya sekali untuk form baru).
 4. Opsional: atur subjek email lewat input tersembunyi `_subject` (sudah terisi
    "Pesan baru dari portofolio Abel") dan biarkan `_gotcha` sebagai honeypot anti-spam.
 
 Tanpa JavaScript, form tetap terkirim biasa (POST) ke Formspree.
+
+## Catatan pendidikan (zig-zag di bagian Tentang)
+
+Di `index.html`, bagian `#about` menampilkan riwayat pendidikan dengan layout zig-zag
+kiri-kanan: **SMK Plus Pelita Nusantara → SMP PGRI 1 Depok → SD Negeri Pancoran Mas 2**.
+Tiap jenjang adalah satu `<li class="edu-item">` di dalam `<ol class="edu-list">`; untuk
+mengubah isinya cukup edit teks di dalam `<li>`. Latar tiap item transparan dan hanya memakai
+`backdrop-filter: blur` (tanpa warna/gradasi tambahan). Gayanya ada di `style.css` pada bagian
+"Catatan pendidikan". Garis penghubung seperti dahan pohon melengkung halus (satu lengkungan
+di tiap sambungan, dari SD ke SMP lalu ke SMK) digambar oleh `pendidikan.js` sebagai SVG di
+belakang item, otomatis menyesuaikan saat ukuran layar berubah.
 
 ## Cara pakai animasi
 

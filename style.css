@@ -65,6 +65,28 @@ main { flex: 1; }
     padding: 16px var(--gutter);
     pointer-events: none;
 }
+
+/* Latar pudar di belakang navbar: teks yang lewat di bawahnya memudar halus, tidak terpotong mendadak */
+.site-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100% + 28px);
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 5, .94) 0%,
+        rgba(5, 5, 5, .72) 55%,
+        rgba(5, 5, 5, 0) 100%
+    );
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
  
 .pill-nav {
     --nav-bg: #09090b;
@@ -86,6 +108,7 @@ main { flex: 1; }
 .pill-nav a {
     position: relative;
     z-index: 1;
+    flex: 0 0 auto; /* jangan menyusut: teks tetap di dalam kapsul, tidak meluber keluar */
     padding: 10px 20px;
     border-radius: 999px;
     color: var(--nav-text);
@@ -129,14 +152,23 @@ main { flex: 1; }
     transform: translateX(-50%);
 }
  
+/* Mobile: ruang navbar dipersempit bertahap supaya empat menu (termasuk "Sertifikat")
+   selalu muat di dalam kapsul tanpa ada teks yang keluar */
 @media (max-width: 480px) {
-    .pill-nav { gap: 2px; padding: 5px; }
-    .pill-nav a { padding: 9px 12px; font-size: .875rem; }
-    .pill-highlight { top: 5px; bottom: 5px; }
+    .site-header { padding-inline: 12px; }
+    .pill-nav { gap: 2px; padding: 4px; }
+    .pill-nav a { padding: 9px 10px; font-size: .8125rem; }
+    .pill-highlight { top: 4px; bottom: 4px; }
 }
  
 @media (max-width: 360px) {
-    .pill-nav a { padding: 9px 9px; font-size: .8125rem; }
+    .site-header { padding-inline: 10px; }
+    .pill-nav a { padding: 9px 8px; font-size: .75rem; }
+}
+
+@media (max-width: 315px) {
+    .pill-nav { gap: 0; }
+    .pill-nav a { padding: 8px 6px; font-size: .6875rem; }
 }
  
 /* Judul */
@@ -229,12 +261,109 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
     white-space: nowrap;
 }
  
-.about { scroll-margin-top: 96px; margin-top: clamp(96px, 22vh, 220px); padding-bottom: clamp(96px, 16vh, 160px); }
+.about {
+    scroll-margin-top: 96px;
+    padding-bottom: clamp(96px, 16vh, 160px);
+}
  
-.about p { max-width: 52ch; }
+.about p { 
+        max-width: 52ch; 
+        
+    }
+
+/* ===== Catatan pendidikan di bagian Tentang: zig-zag kiri-kanan, latarnya hanya blur (tanpa warna tambahan) ===== */
+.edu {
+    margin-top: clamp(40px, 8vh, 72px);
+}
+
+.edu-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 clamp(14px, 2.4vh, 20px);
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.edu-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--strong);
+}
+
+/* Pembungkus pohon: SVG penghubung di belakang, daftar item di depannya */
+.edu-tree {
+    position: relative;
+}
+
+.edu-branches {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.edu-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(30px, 5vh, 52px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Latar transparan: tidak ada warna atau gradasi tambahan, hanya efek blur dari latar di belakangnya */
+.edu-item {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: 100%;
+    padding: clamp(14px, 2vw, 20px) clamp(16px, 2.4vw, 24px);
+    background: transparent;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* Zig-zag: SMK di kiri, SMP di kanan, SD di kiri lagi */
+.edu-item:nth-child(odd) { align-self: flex-start; text-align: left; }
+.edu-item:nth-child(even) { align-self: flex-end; text-align: right; }
+
+.edu-school {
+    margin: 0;
+    color: var(--strong);
+    font-size: clamp(.95rem, 2vw, 1.125rem);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.edu-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+/* Layar sempit: item dibatasi setengah lebar supaya kiri dan kanan tidak saling tumpang tindih,
+   jadi garis penghubung dari samping tetap terlihat di celah tengah */
+@media (max-width: 540px) {
+    .edu-item {
+        max-width: calc(50% - 12px);
+        padding: 12px;
+    }
+    .edu-school { font-size: .9375rem; }
+}
  
 /* Halaman dalam */
-.page-head { position: relative; padding-top: clamp(32px, 10vh, 96px); }
+.page-head { position: relative; padding-top: clamp(12px, 4vh, 48px); }
  
 .page-head h1 { --rest: var(--strong); }
  
@@ -494,6 +623,7 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 .footer-contact {
     width: 100%;
     max-width: 560px;
+    scroll-margin-top: 96px; /* lompatan dari tombol "Hubungi Saya" tidak tertutup navbar */
     margin-top: clamp(4px, 1.5vh, 10px);
     padding-top: clamp(18px, 3vh, 26px);
     border-top: 1px solid var(--line);
@@ -507,7 +637,7 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 }
 
 .contact-lead {
-    margin: 6px 0 18px;
+    margin: 6px 0 14px;
     color: var(--muted);
     font-size: .8125rem;
 }
@@ -553,7 +683,7 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 }
 
 /* Tinggi textarea tetap: tidak bisa ditarik/diubah ukurannya oleh pengunjung */
-.contact-field textarea { min-height: 110px; resize: none; }
+.contact-field textarea { min-height: 96px; resize: none; }
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder { color: #52525b; }
@@ -674,7 +804,15 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 }
 
 /* Panel foto hero (tanpa bar jendela) */
-.hero-figure { margin: 0; width: clamp(220px, 55vw, 320px); }
+/* flex column + align-items center: caption yang lebih lebar dari foto tetap terpusat
+   (tidak meluber ke kanan) */
+.hero-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    width: clamp(220px, 55vw, 320px);
+}
 
 .hero-photo {
     position: relative;
@@ -715,14 +853,149 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 }
 
 .hero-caption {
-    margin-top: 10px;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    margin: 10px 0 0;
     color: var(--muted);
     font-size: .75rem;
     text-align: center;
+    white-space: nowrap; /* nama tetap satu baris walau foto di HP mengecil */
+}
+
+/* ===== Tombol aksi (CTA) di hero ===== */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .3s ease;
+}
+
+.btn-primary {
+    background: var(--strong);
+    color: #09090b;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(255, 255, 255, .22);
+    transform: translateY(-1px);
+}
+
+.btn-primary:hover svg,
+.btn-primary:focus-visible svg { transform: translateX(3px); }
+
+.btn-ghost {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--strong);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, .06);
+    transform: translateY(-1px);
+}
+
+/* ===== Ikon media sosial kecil di hero ===== */
+.hero-social {
+    display: flex;
+    gap: 10px;
+}
+
+.hero-social a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--muted);
+    transition: color .3s ease, border-color .3s ease, background-color .3s ease;
+}
+
+.hero-social svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.hero-social a:hover,
+.hero-social a:focus-visible {
+    color: #fff;
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, .06);
+}
+
+/* ===== Petunjuk gulir di dasar hero ===== */
+.hero-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(12px, 2.4vh, 22px);
+    transform: translateX(-50%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: .6875rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .3s ease;
+    animation: hero-cue-in .8s ease .9s both;
+}
+
+.hero-scroll-label {
+    display: block;
+    line-height: 1;
+}
+
+.hero-scroll:hover,
+.hero-scroll:focus-visible { color: #fff; }
+
+.hero-scroll svg {
+    width: 16px;
+    height: 16px;
+    animation: hero-cue-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-cue-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes hero-cue-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
 }
 
 /* Layar lebar: teks kiri, foto kanan */
-@media (min-width: 860px) {
+@media (min-width: 760px) {
     .hero-inner {
         grid-template-columns: minmax(0, 1fr) auto;
         justify-items: start;
@@ -745,13 +1018,31 @@ body::after { /* kedalaman: vinyet dan cahaya samar */
 
 .term h1.term-line + .term-line { margin-top: 0; }
 
+/* Hero memenuhi satu layar penuh; bagian Tentang baru mulai di bawah lipatan layar.
+   Margin atas dibuat lebih besar dari --header-h (86px) yang ditarik ke atas oleh hero,
+   jadi judul "Tentang" tidak ikut terlihat saat beranda pertama dibuka. */
 .hero {
-    min-height: min(100svh, 680px);
-    padding-bottom: clamp(20px, 4vh, 40px);
+    min-height: 100svh;
+    padding-bottom: clamp(64px, 9vh, 84px); /* ruang untuk petunjuk gulir di dasar hero */
 }
 
 .about {
-    margin-top: clamp(24px, 5vh, 56px);
+    margin-top: clamp(112px, 16vh, 180px);
+}
+
+/* HP: hero dirapatkan supaya teks, CTA, ikon sosial, foto, dan petunjuk gulir
+   tetap muat dalam satu layar (termasuk HP pendek seperti 360x640 / 375x667) */
+@media (max-width: 540px) {
+    .hero {
+        --header-h: 76px;
+        padding-bottom: 54px;
+    }
+    .hero-inner { gap: 22px; }
+    .hero-copy { gap: 14px; }
+    .hero-figure { width: clamp(150px, 40vw, 230px); }
+    .term h1.term-line { font-size: clamp(2rem, 7vw, 4.25rem); margin-bottom: 12px; }
+    .term { line-height: 1.6; }
+    .btn { padding: 10px 18px; }
 }
 
 /* ===== Grid proyek: kartu kecil, berbaris horizontal ===== */
